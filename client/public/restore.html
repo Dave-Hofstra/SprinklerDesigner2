@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restore Sprinkler Data</title>
+<style>
+  body { background: #0b1f2a; color: #e0e0e0; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+  .card { background: #142b38; border: 1px solid #2a4a5a; border-radius: 12px; padding: 32px; max-width: 500px; text-align: center; }
+  h1 { color: #00b4d8; font-size: 20px; margin: 0 0 12px; }
+  p { color: #8899aa; font-size: 13px; line-height: 1.5; margin: 8px 0; }
+  .status { margin: 16px 0; padding: 12px; border-radius: 8px; font-size: 13px; }
+  .status.loading { background: #1a3340; color: #00b4d8; }
+  .status.success { background: #0d3320; color: #52b788; }
+  .status.error { background: #332020; color: #e63946; }
+  .btn { display: inline-block; padding: 10px 24px; border: 1px solid #00b4d8; border-radius: 6px; background: transparent; color: #00b4d8; cursor: pointer; font-size: 14px; text-decoration: none; margin-top: 8px; }
+  .btn:hover { background: #00b4d8; color: #fff; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔄 Restoring Sprinkler Data</h1>
+  <div id="status" class="status loading">Connecting to server...</div>
+  <p id="detail"></p>
+  <a id="continue-link" href="/SprinklerDesigner2/" class="btn" style="display:none;">Continue to App</a>
+</div>
+<script>
+(async function() {
+  const status = document.getElementById('status');
+  const detail = document.getElementById('detail');
+  const link = document.getElementById('continue-link');
+
+  try {
+    // Fetch the saved design
+    const res = await fetch('/SprinklerDesigner2/api/designs/design_1779121871748_ncb4pb');
+    if (!res.ok) {
+      status.className = 'status error';
+      status.textContent = '❌ Failed to load design from server';
+      detail.textContent = `Server returned ${res.status}`;
+      return;
+    }
+
+    const data = await res.json();
+    if (!data || !data.sprinklers || data.sprinklers.length === 0) {
+      status.className = 'status error';
+      status.textContent = '❌ No sprinklers found in saved design';
+      return;
+    }
+
+    // Convert sprinklers array to object keyed by id
+    const sprinklerObj = {};
+    data.sprinklers.forEach(sp => { sprinklerObj[sp.id] = sp; });
+
+    // Write to localStorage
+    localStorage.setItem('sd2-sprinklers', JSON.stringify(sprinklerObj));
+    localStorage.setItem('sd2-zones', JSON.stringify(data.zones || {}));
+    localStorage.setItem('sd2-design-id', 'design_1779121871748_ncb4pb');
+    localStorage.setItem('sd2-active-zone', '0');
+    localStorage.setItem('sd2-selected', 'null');
+
+    status.className = 'status success';
+    status.textContent = `✅ Restored ${data.sprinklers.length} sprinklers!`;
+    detail.textContent = `Design loaded. Zones and all ${data.sprinklers.length} sprinkler positions restored.`;
+    link.style.display = 'inline-block';
+    link.textContent = 'Open Sprinkler App →';
+
+  } catch (e) {
+    status.className = 'status error';
+    status.textContent = '❌ Error: ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>

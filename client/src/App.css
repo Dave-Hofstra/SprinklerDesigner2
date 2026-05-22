@@ -1,0 +1,292 @@
+/* ===========================================
+   Sprinkler Designer 2 — Dark Ocean Theme
+   =========================================== */
+
+:root {
+  --bg-primary: #081b26;
+  --bg-panel: #0b1f2a;
+  --bg-panel-hover: #0f2a38;
+  --accent: #00b4d8;
+  --accent-dim: #00b4d820;
+  --text: #e0f0f8;
+  --text-dim: #7a9aaa;
+  --text-muted: #4a6a7a;
+  --border-dim: #1a3a4a;
+  --danger: #e63946;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text);
+}
+
+.app-layout {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===========================================
+   Map
+   =========================================== */
+
+.map-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: var(--bg-panel);
+}
+
+/* Marker icon base */
+.sprinkler-marker-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Toolbar buttons */
+.map-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map-btn:hover {
+  background: var(--accent-dim);
+  color: var(--text);
+}
+
+.map-btn:active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.map-zoom-label {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-dim);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===========================================
+   Side Panel
+   =========================================== */
+
+.panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  background: rgba(0,0,0,0.3);
+}
+
+.panel-header {
+  padding: 8px 12px;
+  font-size: 13;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-dim);
+  background: var(--bg-primary);
+}
+
+.panel-content {
+  padding: 0;
+}
+
+/* ===========================================
+   Info Card (Sprinkler Editor)
+   =========================================== */
+
+.info-card {
+  padding: 12px;
+}
+
+.info-row {
+  margin-bottom: 12px;
+}
+
+.info-row label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.info-row input[type="text"],
+.info-row input[type="number"],
+.info-row input[type="time"],
+.info-row select {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 1px solid var(--border-dim);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text);
+  outline: none;
+}
+
+.info-row input:focus,
+.info-row select:focus {
+  border-color: var(--accent);
+}
+
+.info-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.rotation-value {
+  font-size: 12px;
+  color: var(--accent);
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* Color Palette */
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.12s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.2);
+  border-color: #fff;
+}
+
+.color-swatch.selected {
+  border-color: #fff;
+  box-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* Buttons */
+.delete-btn {
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 12px;
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.add-btn {
+  transition: all 0.15s ease;
+}
+
+.add-btn:hover {
+  filter: brightness(1.2);
+}
+
+.share-btn {
+  transition: all 0.15s ease;
+}
+
+/* No Selection placeholder */
+.no-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.no-selection svg {
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+/* ===========================================
+   Zone Panel
+   =========================================== */
+
+.version-stamp {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===========================================
+   Leaflet Zoom Control Theming
+   =========================================== */
+
+.leaflet-control-zoom a {
+  background: var(--bg-panel) !important;
+  color: var(--accent) !important;
+  border-color: var(--border-dim) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--accent-dim) !important;
+}
+
+.leaflet-control-zoom {
+  border-color: var(--border-dim) !important;
+}
+
+/* Attribution footer — keep it minimal */
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  color: var(--text-muted) !important;
+  background: rgba(11, 31, 42, 0.7) !important;
+  padding: 2px 6px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent) !important;
+}
