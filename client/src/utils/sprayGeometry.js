@@ -130,6 +130,6 @@ export function createSprinkler(id, lat, lng) {
     pattern: 'Full',
     rotation: 0,
     zone: 1,
-    color: '#00b4d8',
+    color: '#4fc3ff',
   };
 }

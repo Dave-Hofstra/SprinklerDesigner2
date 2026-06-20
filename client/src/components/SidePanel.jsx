@@ -70,9 +70,9 @@ export default function SidePanel({
             onClick={onToggle}
             title="Close panel"
             style={{
-              width: 32,
-              height: 32,
-              fontSize: 16,
+              width: 44,
+              height: 44,
+              fontSize: 22,
               border: 'none',
               borderRadius: 4,
               background: 'transparent',

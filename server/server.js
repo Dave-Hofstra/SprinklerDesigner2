@@ -46,7 +46,7 @@ function listDesigns() {
 // ============== Express Setup ==============
 app.use(express.json({ limit: '10mb' }));
 
-// Mount the API at /SprinklerDesigner2/api
+// Mount the API at /SprinklerDesigner/api
 const router = express.Router();
 
 // SSE clients list and pending broadcast queue
@@ -147,7 +147,7 @@ router.delete('/designs/:id', (req, res) => {
 });
 
 // Mount the router
-app.use('/SprinklerDesigner2/api', router);
+app.use('/SprinklerDesigner/api', router);
 
 // Also handle direct access for local testing
 app.use('/api', router);

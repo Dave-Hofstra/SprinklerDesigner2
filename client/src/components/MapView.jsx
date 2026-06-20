@@ -54,6 +54,8 @@ export default function MapView({
   centerKey,
   zoneControls,
   onMoveZoneControl,
+  onScheduleClick,
+  isMobile,
 }) {
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
@@ -220,7 +222,7 @@ export default function MapView({
 
       // ============== Spray Arc(s) ==============
       const allPoints = getSprayArcPoints(sp.lat, sp.lng, sp.distance, sp.pattern, sp.rotation, 32);
-      const arcColor = isSelected ? '#ffd700' : (isDimmed ? '#00b4d840' : '#00b4d8');
+      const arcColor = isSelected ? '#ffd700' : (isDimmed ? '#4fc3ff40' : '#4fc3ff');
       const fillOpacity = isDimmed ? 0.08 : 0.20;
 
       if (!arcsRef.current[id]) {
@@ -344,11 +346,14 @@ export default function MapView({
           pointerEvents: 'auto',
         }}
       >
-        {/* Home button — navigates to dhofstra.com */}
-        <button className="map-btn" onClick={() => window.location.href = '/'} title="Go to dhofstra.com">⌂</button>
+        {/* Home button — navigates to LandingPage */}
+        <button className="map-btn" onClick={() => window.location.href = 'https://dhofstra.com/LandingPage/'} title="Go to Home">⌂</button>
         <div style={{ width: '100%', height: 1, background: 'var(--border-dim)', margin: '2px 0' }} />
         {/* Reset view — re-centers and re-zooms */}
         <button className="map-btn" onClick={handleResetView} title="Reset view">↻</button>
+        <div style={{ width: '100%', height: 1, background: 'var(--border-dim)', margin: '2px 0' }} />
+        {/* Schedule button — opens sprinkler schedule image (hidden on mobile, shown in top toolbar instead) */}
+        {!isMobile && <button className="map-btn" onClick={onScheduleClick} title="Sprinkler Schedule">🗓</button>}
         <div style={{ width: '100%', height: 1, background: 'var(--border-dim)', margin: '2px 0' }} />
         <button className="map-btn" onClick={() => mapRef.current?.zoomIn(0.5)} title="Zoom in">+</button>
         <span className="map-zoom-label" style={{ textAlign: 'center', fontSize: 10, color: 'var(--text-dim)', width: '100%' }}>

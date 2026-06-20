@@ -12,9 +12,6 @@ export default function ZonePanel({
   onSetActiveZone,
   onUpdateZone,
   onShare,
-  sync,
-  onLoadDesign,
-  onNewDesign,
   zoneControls,
   onAddZoneControl,
   onRemoveZoneControl,
@@ -203,65 +200,6 @@ export default function ZonePanel({
         })}
       </div>
 
-      {/* Cloud Sync Section */}
-      <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border-dim)' }}>
-        <label style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, color: 'var(--text-dim)', marginBottom: 8, display: 'block' }}>
-          Cloud Sync ☁
-        </label>
-
-        {sync && sync.savedDesigns && sync.savedDesigns.length > 0 && (
-          <div style={{ marginBottom: 8 }}>
-            {sync.savedDesigns.map((d) => (
-              <div
-                key={d.id}
-                onClick={() => onLoadDesign && onLoadDesign(d.id)}
-                style={{
-                  padding: '6px 8px',
-                  marginBottom: 4,
-                  borderRadius: 4,
-                  background: 'var(--bg-panel-hover)',
-                  cursor: 'pointer',
-                  fontSize: 11,
-                  color: 'var(--text)',
-                  border: d.id === sync.designId ? '1px solid var(--accent)' : '1px solid var(--border-dim)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  transition: 'all 0.1s ease',
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent-dim)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--bg-panel-hover)'; }}
-              >
-                <span>{d.id.replace('design_', '').slice(0, 12)}...</span>
-                <span style={{ fontSize: 9, color: 'var(--text-muted)' }}>
-                  {new Date(d.updated_at).toLocaleDateString()}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {onNewDesign && (
-          <button
-            onClick={onNewDesign}
-            style={{
-              width: '100%',
-              padding: '6px 0',
-              border: '1px dashed var(--border-dim)',
-              borderRadius: 4,
-              background: 'transparent',
-              color: 'var(--text-dim)',
-              fontSize: 11,
-              cursor: 'pointer',
-              transition: 'all 0.15s ease',
-            }}
-            onMouseEnter={(e) => { e.target.style.borderColor = 'var(--accent)'; e.target.style.color = 'var(--accent)'; }}
-            onMouseLeave={(e) => { e.target.style.borderColor = 'var(--border-dim)'; e.target.style.color = 'var(--text-dim)'; }}
-          >
-            + New Design
-          </button>
-        )}
-      </div>
     </div>
   );
 

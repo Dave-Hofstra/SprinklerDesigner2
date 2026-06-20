@@ -1,18 +1,14 @@
-// Sprinkler Designer 2 - Version & App Configuration
-// Format: MM/DD/YY HH:MM Docker
+// Sprinkler Designer - Version & App Configuration
 
 const Gv = {
-  build: '05/22/26 12:32 Docker',
-  // Default center: 2071 Rio Nuevo Drive, North Fort Myers, FL 33917
+  build: "06/09/26 14:44 EST",
   defaultCenter: { lat: 26.76765, lng: -81.92143 },
-  defaultZoom: 21,
-  defaultBearing: 15,  // rotations adjusted for property orientation
-  maxZoom: 28,         // Allow deep zoom for precise placement (blocky but usable)
+  defaultZoom: 20,
+  defaultBearing: -15,
+  maxZoom: 28,
   minZoom: 15,
-  // API base URL for cross-device sync
-  apiBase: '',  // Empty = same origin (proxied by nginx)
+  apiBase: '',
   defaultAddress: '2071 Rio Nuevo Drive, North Fort Myers, FL 33917',
-  // Feet to meters conversion for Leaflet (1 ft = 0.3048 m)
   ftToM: 0.3048,
 };
 

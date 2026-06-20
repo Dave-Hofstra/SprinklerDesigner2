@@ -1,17 +1,18 @@
 /* ===========================================
-   Sprinkler Designer 2 — Dark Ocean Theme
+   Sprinkler Designer 2 — TEST ENVIRONMENT
+   Dark Ocean Theme
    =========================================== */
 
 :root {
-  --bg-primary: #081b26;
-  --bg-panel: #0b1f2a;
-  --bg-panel-hover: #0f2a38;
-  --accent: #00b4d8;
-  --accent-dim: #00b4d820;
-  --text: #e0f0f8;
-  --text-dim: #7a9aaa;
-  --text-muted: #4a6a7a;
-  --border-dim: #1a3a4a;
+  --bg-primary: #070a0f;
+  --bg-panel: #0d1b2a;
+  --bg-panel-hover: #122a3e;
+  --accent: #4fc3ff;
+  --accent-dim: rgba(79,195,255,0.15);
+  --text: #f0f3f6;
+  --text-dim: rgba(240,243,246,.70);
+  --text-muted: rgba(240,243,246,.45);
+  --border-dim: rgba(255,255,255,.16);
   --danger: #e63946;
 }
 
@@ -38,10 +39,7 @@ html, body, #root {
   overflow: hidden;
 }
 
-/* ===========================================
-   Map
-   =========================================== */
-
+/* Map */
 .map-container {
   width: 100%;
   height: 100%;
@@ -50,18 +48,15 @@ html, body, #root {
   left: 0;
 }
 
-/* Leaflet overrides */
 .leaflet-container {
   background: var(--bg-panel);
 }
 
-/* Marker icon base */
 .sprinkler-marker-icon {
   background: transparent !important;
   border: none !important;
 }
 
-/* Toolbar buttons */
 .map-btn {
   width: 32px;
   height: 32px;
@@ -72,7 +67,7 @@ html, body, #root {
   border: none;
   border-radius: 4px;
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
   cursor: pointer;
   transition: all 0.15s ease;
   user-select: none;
@@ -97,10 +92,7 @@ html, body, #root {
   -webkit-user-select: none;
 }
 
-/* ===========================================
-   Side Panel
-   =========================================== */
-
+/* Panel */
 .panel-overlay {
   position: fixed;
   top: 0;
@@ -124,10 +116,7 @@ html, body, #root {
   padding: 0;
 }
 
-/* ===========================================
-   Info Card (Sprinkler Editor)
-   =========================================== */
-
+/* Info Card */
 .info-card {
   padding: 12px;
 }
@@ -151,10 +140,10 @@ html, body, #root {
 .info-row input[type="time"],
 .info-row select {
   width: 100%;
-  padding: 6px 8px;
-  font-size: 13px;
+  padding: 8px 10px;
+  font-size: 14px;
   border: 1px solid var(--border-dim);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--bg-primary);
   color: var(--text);
   outline: none;
@@ -181,12 +170,12 @@ html, body, #root {
 .color-palette {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
 }
 
 .color-swatch {
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   cursor: pointer;
   border: 2px solid transparent;
@@ -206,16 +195,17 @@ html, body, #root {
 /* Buttons */
 .delete-btn {
   width: 100%;
-  padding: 8px 0;
+  padding: 10px 0;
   margin-top: 12px;
   border: 1px solid var(--danger);
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   color: var(--danger);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
+  min-height: 44px;
 }
 
 .delete-btn:hover {
@@ -235,7 +225,7 @@ html, body, #root {
   transition: all 0.15s ease;
 }
 
-/* No Selection placeholder */
+/* No Selection */
 .no-selection {
   display: flex;
   flex-direction: column;
@@ -252,19 +242,12 @@ html, body, #root {
   opacity: 0.4;
 }
 
-/* ===========================================
-   Zone Panel
-   =========================================== */
-
 .version-stamp {
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* ===========================================
-   Leaflet Zoom Control Theming
-   =========================================== */
-
+/* Leaflet Zoom Control */
 .leaflet-control-zoom a {
   background: var(--bg-panel) !important;
   color: var(--accent) !important;
@@ -279,7 +262,6 @@ html, body, #root {
   border-color: var(--border-dim) !important;
 }
 
-/* Attribution footer — keep it minimal */
 .leaflet-control-attribution {
   font-size: 9px !important;
   color: var(--text-muted) !important;
@@ -289,4 +271,34 @@ html, body, #root {
 
 .leaflet-control-attribution a {
   color: var(--accent) !important;
+}
+
+/* Mobile Zone Toolbar */
+@media (min-width: 768px) {
+  .mobile-zone-toolbar {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile-zone-toolbar {
+    display: flex !important;
+  }
+}
+
+/* Export/Import buttons — visible on mobile panel-closed only */
+@media (max-width: 767px) {
+  .export-import-buttons {
+    display: flex !important;
+  }
+}
+
+/* Zone schedule overlay tap-to-edit */
+.zone-schedule-overlay {
+  /* visible on all screen sizes */
+}
+
+.mobile-zone-toolbar {
+    top: 52px !important;
+  }
 }
